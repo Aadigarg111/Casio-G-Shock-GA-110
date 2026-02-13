@@ -7,13 +7,12 @@ import Lenis from "@studio-freight/lenis";
 export default function SmoothScroll() {
     useEffect(() => {
         const lenis = new Lenis({
-            duration: 2.0, // Increased for "heavy/butter" feel
+            duration: 2.0,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 0.8, // Lower multiplier for more control
-            smoothTouch: false,
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 0.8,
             touchMultiplier: 2,
         });
 
